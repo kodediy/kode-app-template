@@ -4,6 +4,10 @@
 ## manager rewrites those into git dependencies on the SDK at the commit
 ## pinned here. Moving to a newer SDK is this one version line.
 ##
+## Start every app on the newest release, even if this file names an older one.
+## Its tag is the first line of:
+##   git ls-remote --tags --refs --sort=-v:refname https://github.com/kodediy/kode-sdk
+##
 ## The manager runs `git submodule update --init --recursive` over the whole
 ## SDK when it fetches any part, so the C5 firmware nested inside it arrives
 ## too. Both are public: no key is needed.
@@ -11,4 +15,4 @@ dependencies:
   kodediy/kode:
     git: https://github.com/kodediy/kode-sdk.git
     path: components/kode
-    version: v0.1.5
+    version: v0.1.6

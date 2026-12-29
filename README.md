@@ -69,7 +69,15 @@ Open a pull request on `kodediy/kode-apps` that adds the app as `apps/<name>`; t
 
 ## Updating the SDK
 
-The SDK version is the `version:` line in `main/idf_component.yml`. Change it and build; the catalog takes any published release of the SDK's newest line (rule B1).
+Start every app on the newest release of the SDK, even if this template still names an older one. The first line of this command is its tag:
+
+```sh
+git ls-remote --tags --refs --sort=-v:refname https://github.com/kodediy/kode-sdk
+```
+
+Put the tag in every kode-sdk `version:` line of `main/idf_component.yml` and build; the catalog takes any published release of the SDK's newest line (rule B1).
+
+Since v0.1.6 the `kode_pin_*` calls name the header pins by the number on the case, 8 to 21: `IO12` is 12. Up to v0.1.5 they counted them from 1 to 14, and `IO12` was 5, so change those numbers when you update an older app.
 
 ## The radio
 
